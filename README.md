@@ -1,27 +1,32 @@
-# Overview
-This Python script offers a versatile alarm clock solution, allowing users to set personalized alarms with an accompanying sound alert. The script provides a simple command-line interface for inputting alarm times and employs the winsound module to play a specified sound file asynchronously when the alarm triggers.
+# Alarm Clock with Sound
 
-## Key Features
-1. User-Friendly Interface: Easy-to-use command-line interface prompts users to input alarm times in the HH:MM:SS format.
-1. Customizable Sound: The alarm sound is easily customizable by replacing the "sound.wav" file with any preferred sound file in the WAV format.
-1. Precision Timekeeping: The script utilizes Python's datetime module to precisely check and match the current time against the set alarm time.
-1. 12-Hour Format Support: Users can specify alarm times using the 12-hour clock format with AM/PM distinction for added convenience.
-1. Asynchronous Sound Playback: The winsound module is used with the SND_ASYNC flag to ensure the sound plays without blocking the script execution.
+A command-line alarm clock in Python. Enter a time, leave it running, and it sounds an alarm when that time arrives.
 
-## Usage
-1. Clone the Repository: Clone the repository to your local machine using git clone.
-1. Run the Script: Execute the script in a Python environment.
-1. Set Alarm Time: Input the desired alarm time when prompted, following the HH:MM:SS format.
-1. Alarm Trigger: The script will continuously monitor the current time, and when it matches the set alarm time, the specified sound will play.
+## Features
 
-## Customization
-- Sound File Replacement: Replace the default "sound.wav" file with any WAV-formatted sound file of your choice.
-- Script Modification: Customize the script to fit your preferences or integrate additional features.
+- Accepts 24-hour (`14:30:00`) and 12-hour (`02:30:00 PM`) times
+- Schedules the alarm for tomorrow if the time has already passed today
+- Plays your own sound on Windows, or a system beep if no sound file is present
+- Uses the terminal bell on macOS and Linux
+- No third-party dependencies
 
-## Dependencies
-- Python 3.x
-- Windows Operating System (due to the use of the winsound module)
+## Run it
 
-## Contribution
-Feel free to contribute to the project by suggesting improvements, reporting issues, or implementing additional features. Contributions are welcomed and encouraged!
+Requires Python 3.6+.
 
+```bash
+git clone https://github.com/yashp1811/Alarm-Clock-with-Sound.git
+cd Alarm-Clock-with-Sound
+python main.py
+```
+
+```
+Alarm time (e.g. 14:30:00 or 02:30:00 PM): 02:30:00 PM
+Alarm set for 2026-01-15 14:30:00. Press Ctrl+C to cancel.
+```
+
+To use your own sound on Windows, place a WAV file named `sound.wav` next to `main.py`.
+
+## License
+
+[MIT](LICENSE)
